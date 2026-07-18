@@ -1,0 +1,265 @@
+﻿<UserControl x:Class="PlintirioXalionV2.UI.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Τίτλος -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Αρχική"
+                           FontSize="30"
+                           FontWeight="Bold"/>
+
+                <TextBlock Text="Η σημερινή εικόνα της επιχείρησης"
+                           FontSize="14"
+                           Opacity="0.65"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="Ανανέωση"
+                    Height="40"
+                    VerticalAlignment="Center"
+                    Command="{Binding RefreshCommand}"/>
+        </Grid>
+
+        <!-- Οι τρεις βασικές εκκρεμότητες -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Εκκρεμείς καταχωρήσεις -->
+            <Button Grid.Column="0"
+                    Command="{Binding OpenKatagrafesCommand}"
+                    Padding="0"
+                    BorderThickness="0"
+                    Background="Transparent">
+
+                <Border Background="White"
+                        BorderBrush="#D9D9D9"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="ΕΚΚΡΕΜΕΙΣ ΚΑΤΑΧΩΡΗΣΕΙΣ"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Opacity="0.65"/>
+
+                            <TextBlock Text="Τηλεφωνήματα που περιμένουν"
+                                       Margin="0,8,0,0"
+                                       Opacity="0.70"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding EkkremeisKatagrafes}"
+                                   FontSize="34"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Margin="16,0,0,0"/>
+                    </Grid>
+                </Border>
+            </Button>
+
+            <!-- Σημερινές στάσεις -->
+            <Button Grid.Column="2"
+                    Command="{Binding OpenTodayRouteCommand}"
+                    Padding="0"
+                    BorderThickness="0"
+                    Background="Transparent">
+
+                <Border Background="White"
+                        BorderBrush="#D9D9D9"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="ΣΗΜΕΡΙΝΕΣ ΣΤΑΣΕΙΣ"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Opacity="0.65"/>
+
+                            <TextBlock Text="Στάσεις του σημερινού δρομολογίου"
+                                       Margin="0,8,0,0"
+                                       Opacity="0.70"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding SimerinesStaseis}"
+                                   FontSize="34"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Margin="16,0,0,0"/>
+                    </Grid>
+                </Border>
+            </Button>
+
+            <!-- Εκκρεμείς μετρήσεις -->
+            <Button Grid.Column="4"
+                    Command="{Binding OpenMeasurementsCommand}"
+                    Padding="0"
+                    BorderThickness="0"
+                    Background="Transparent">
+
+                <Border Background="White"
+                        BorderBrush="#D9D9D9"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="ΕΚΚΡΕΜΕΙΣ ΜΕΤΡΗΣΕΙΣ"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Opacity="0.65"/>
+
+                            <TextBlock Text="Παρτίδες χωρίς διαστάσεις και τιμές"
+                                       Margin="0,8,0,0"
+                                       Opacity="0.70"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding EkkremeisMetriseis}"
+                                   FontSize="34"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Margin="16,0,0,0"/>
+                    </Grid>
+                </Border>
+            </Button>
+        </Grid>
+
+        <!-- Οφειλές -->
+        <Border Grid.Row="4"
+                Background="White"
+                BorderBrush="#D9D9D9"
+                BorderThickness="1"
+                CornerRadius="8">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Επικεφαλίδα οφειλών -->
+                <Grid Grid.Row="0"
+                      Margin="18,16,18,14">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="Πελάτες με οφειλές"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="Διπλό κλικ για άνοιγμα καρτέλας πελάτη"
+                                   FontSize="13"
+                                   Opacity="0.60"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                HorizontalAlignment="Right">
+
+                        <TextBlock Text="ΣΥΝΟΛΙΚΕΣ ΟΦΕΙΛΕΣ"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Right"
+                                   Opacity="0.65"/>
+
+                        <TextBlock Text="{Binding SynolikesOfeiles,
+                                                  StringFormat={}{0:N2} €}"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Right"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Λίστα οφειλών -->
+                <DataGrid Grid.Row="1"
+                          ItemsSource="{Binding Ofeiles}"
+                          SelectedItem="{Binding SelectedOfili,
+                                                 Mode=TwoWay}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          BorderThickness="0"
+                          RowHeaderWidth="0"
+                          SelectionMode="Single"
+                          MouseDoubleClick="OfeilesDataGrid_MouseDoubleClick">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Πελάτης"
+                                            Binding="{Binding Pelatis}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Τηλέφωνο"
+                                            Binding="{Binding Tilefono}"
+                                            Width="170"/>
+
+                        <DataGridTextColumn Header="Περιοχή"
+                                            Binding="{Binding Perioxi}"
+                                            Width="190"/>
+
+                        <DataGridTextColumn Header="Οφειλή"
+                                            Binding="{Binding Ofili,
+                                                              StringFormat={}{0:N2} €}"
+                                            Width="140"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Button Grid.Row="2"
+                        Content="Άνοιγμα καρτέλας πελάτη"
+                        Width="215"
+                        Height="40"
+                        HorizontalAlignment="Right"
+                        Margin="16"
+                        Command="{Binding OpenCustomerCommand}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,166 @@
+﻿<Window x:Class="PlintirioXalionV2.UI.Views.PaymentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Καταχώρηση Πληρωμής"
+        Width="520"
+        Height="540"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#F4F5F7">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="18"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Καταχώρηση Πληρωμής"
+                       FontSize="27"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="Πληρωμή για συγκεκριμένη παραγγελία"
+                       FontSize="14"
+                       Opacity="0.65"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Στοιχεία παραγγελίας -->
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#D9D9D9"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Κωδικός"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding KodikosXalion}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Τρέχον υπόλοιπο"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding TrexonYpoloipo,
+                                              StringFormat={}{0:N2} €}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Στοιχεία πληρωμής -->
+        <Border Grid.Row="4"
+                Background="White"
+                BorderBrush="#D9D9D9"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="20">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="42"/>
+                    <RowDefinition Height="16"/>
+
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="42"/>
+                    <RowDefinition Height="16"/>
+
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="95"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           Text="Ποσό"/>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="2"
+                           Text="Ημερομηνία"/>
+
+                <TextBox Grid.Row="1"
+                         Grid.Column="0"
+                         Text="{Binding Poso,
+                                        Mode=TwoWay,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         FontSize="17"
+                         Padding="10,7"/>
+
+                <DatePicker Grid.Row="1"
+                            Grid.Column="2"
+                            SelectedDate="{Binding ImerominiaPliromis}"
+                            Height="40"/>
+
+                <TextBlock Grid.Row="3"
+                           Grid.ColumnSpan="3"
+                           Text="Τρόπος πληρωμής"/>
+
+                <ComboBox Grid.Row="4"
+                          Grid.ColumnSpan="3"
+                          ItemsSource="{Binding TropoiPliromis}"
+                          SelectedItem="{Binding TroposPliromis}"
+                          Height="40"
+                          Padding="8,5"/>
+
+                <TextBlock Grid.Row="6"
+                           Grid.ColumnSpan="3"
+                           Text="Σχόλιο"/>
+
+                <TextBox Grid.Row="7"
+                         Grid.ColumnSpan="3"
+                         Text="{Binding Paratiriseis,
+                                        Mode=TwoWay,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         Padding="10,7"/>
+            </Grid>
+        </Border>
+
+        <!-- Κουμπιά -->
+        <Grid Grid.Row="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="170"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Content="ΑΚΥΡΩΣΗ"
+                    Height="44"
+                    Click="Cancel_Click"/>
+
+            <Button Grid.Column="2"
+                    Content="ΑΠΟΘΗΚΕΥΣΗ"
+                    Height="44"
+                    FontWeight="Bold"
+                    Command="{Binding SaveCommand}"/>
+        </Grid>
+    </Grid>
+</Window>

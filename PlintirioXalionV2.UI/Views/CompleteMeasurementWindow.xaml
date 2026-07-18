@@ -1,0 +1,209 @@
+﻿<Window x:Class="PlintirioXalionV2.UI.Views.CompleteMeasurementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Συμπλήρωση Μέτρησης"
+        Width="1050"
+        Height="700"
+        MinWidth="900"
+        MinHeight="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#F4F5F7">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Συμπλήρωση Μέτρησης"
+                       FontSize="28"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="Διαστάσεις και τιμές ανά χαλί"
+                       FontSize="14"
+                       Opacity="0.65"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#D9D9D9"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="180"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Κωδικός"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding KodikosXalion}"
+                               FontSize="24"
+                               FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Πελάτης"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding Pelatis}"
+                               FontSize="18"
+                               FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Παραλαβή"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding ProvoliTemaxion}"
+                               FontSize="20"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="4"
+                Background="White"
+                BorderBrush="#D9D9D9"
+                BorderThickness="1"
+                CornerRadius="8">
+
+            <DataGrid x:Name="MeasurementsDataGrid"
+                      ItemsSource="{Binding Xalia}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      BorderThickness="0"
+                      RowHeaderWidth="0"
+                      SelectionUnit="Cell"
+                      SelectionMode="Single"
+                      PreviewKeyDown="MeasurementsDataGrid_PreviewKeyDown">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#"
+                                        Binding="{Binding Arithmos}"
+                                        IsReadOnly="True"
+                                        Width="45"/>
+                    <DataGridComboBoxColumn Header="Είδος"
+                        Width="115"
+                        ItemsSource="{Binding DataContext.TypoiTemaxion,
+                                              RelativeSource={RelativeSource AncestorType=Window}}"
+                        DisplayMemberPath="Onoma"
+                        SelectedValuePath="Value"
+                        SelectedValueBinding="{Binding TyposTemaxiou,
+                                                       Mode=TwoWay,
+                                                       UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <DataGridTextColumn Header="Περιγραφή"
+                                        Binding="{Binding Perigrafi,
+                                                          Mode=TwoWay,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Πλάτος"
+                                        Binding="{Binding Platos,
+                                                          Mode=TwoWay,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                                        Width="90"/>
+
+                    <DataGridTextColumn Header="Μήκος"
+                                        Binding="{Binding Mikos,
+                                                          Mode=TwoWay,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                                        Width="90"/>
+
+                    <DataGridTextColumn Header="Τ.μ."
+                                        Binding="{Binding Tetragonika,
+                                                          StringFormat=N2}"
+                                        IsReadOnly="True"
+                                        Width="85"/>
+
+                    <DataGridTextColumn Header="Πλύση €/τ.μ."
+                                        Binding="{Binding TimiAnaTm,
+                                                          Mode=TwoWay,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Φύλαξη €/τ.μ."
+                                        Binding="{Binding TimiFylaxisAnaTm,
+                                                          Mode=TwoWay,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                                        Width="120"/>
+
+                    <DataGridTextColumn Header="Ποσό"
+                                        Binding="{Binding SynolikoPoso,
+                                                          StringFormat={}{0:N2} €}"
+                                        IsReadOnly="True"
+                                        Width="105"/>
+
+                    <DataGridTextColumn Header="Παρατηρήσεις"
+                                        Binding="{Binding Paratiriseis,
+                                                          Mode=TwoWay,
+                                                          UpdateSourceTrigger=PropertyChanged}"
+                                        Width="160"/>
+                    
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Grid Grid.Row="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="230"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Συνολικά τ.μ."
+                           Opacity="0.65"/>
+
+                <TextBlock Text="{Binding SynolikaTetragonika,
+                                          StringFormat={}{0:N2}}"
+                           FontSize="20"
+                           FontWeight="Bold"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="3">
+                <TextBlock Text="Συνολικό ποσό"
+                           Opacity="0.65"/>
+
+                <TextBlock Text="{Binding SynolikoPoso,
+                                          StringFormat={}{0:N2} €}"
+                           FontSize="20"
+                           FontWeight="Bold"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="5"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button Content="ΑΚΥΡΩΣΗ"
+                        Width="95"
+                        Height="44"
+                        Margin="0,0,10,0"
+                        Click="Cancel_Click"/>
+
+                <Button Content="ΑΠΟΘΗΚΕΥΣΗ ΠΡΟΟΔΟΥ"
+                        Width="125"
+                        Height="44"
+                        FontWeight="Bold"
+                        Command="{Binding SaveCommand}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

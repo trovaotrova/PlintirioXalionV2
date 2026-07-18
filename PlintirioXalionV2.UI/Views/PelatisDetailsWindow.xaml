@@ -1,0 +1,236 @@
+﻿<Window x:Class="PlintirioXalionV2.UI.Views.PelatisDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Καρτέλα Πελάτη"
+        Width="1100"
+        Height="720"
+        MinWidth="950"
+        MinHeight="620"
+        WindowStartupLocation="CenterOwner"
+        Background="#F4F5F7">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Τίτλος -->
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="{Binding Onomateponymo}"
+                       FontSize="30"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="Καρτέλα πελάτη"
+                       FontSize="14"
+                       Opacity="0.65"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Στοιχεία πελάτη -->
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#D9D9D9"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="18">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Τηλέφωνα"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding Tilefona}"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Περιοχή / Διεύθυνση"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding Topothesia}"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4">
+                    <TextBlock Text="Κατηγορία"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding KatigoriaPerioxis}"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Οφειλή και παρατηρήσεις -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="#D9D9D9"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="18">
+
+                <StackPanel>
+                    <TextBlock Text="ΣΥΝΟΛΙΚΗ ΟΦΕΙΛΗ"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding SynolikiOfili,
+                                              StringFormat={}{0:N2} €}"
+                               FontSize="29"
+                               FontWeight="Bold"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Background="White"
+                    BorderBrush="#D9D9D9"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="18">
+
+                <StackPanel>
+                    <TextBlock Text="Παρατηρήσεις πελάτη"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Opacity="0.65"/>
+
+                    <TextBlock Text="{Binding Paratiriseis}"
+                               FontSize="15"
+                               TextWrapping="Wrap"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Παραγγελίες -->
+        <Border Grid.Row="6"
+                Background="White"
+                BorderBrush="#D9D9D9"
+                BorderThickness="1"
+                CornerRadius="8">
+
+            <DataGrid ItemsSource="{Binding Paraggelies}"
+                      SelectedItem="{Binding SelectedParaggelia,
+                                             Mode=TwoWay}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      BorderThickness="0"
+                      RowHeaderWidth="0"
+                      SelectionMode="Single"
+                      MouseDoubleClick="ParaggeliesDataGrid_MouseDoubleClick">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Κωδικός"
+                                        Binding="{Binding KodikosXalion}"
+                                        Width="100"/>
+
+                    <DataGridTextColumn Header="Χαλιά"
+                                        Binding="{Binding ProvoliXalion}"
+                                        Width="140"/>
+
+                    <DataGridTextColumn Header="Παραλαβή"
+                                        Binding="{Binding ImerominiaProvoli}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Κατάσταση"
+                                        Binding="{Binding KatastasiProvoli}"
+                                        Width="150"/>
+
+                    <DataGridTextColumn Header="Τ.μ."
+                                        Binding="{Binding Tetragonika,
+                                                          StringFormat=N2}"
+                                        Width="90"/>
+
+                    <DataGridTextColumn Header="Σύνολο"
+                                        Binding="{Binding SynolikoPoso,
+                                                          StringFormat={}{0:N2} €}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Πληρωμένο"
+                                        Binding="{Binding Pliromeno,
+                                                          StringFormat={}{0:N2} €}"
+                                        Width="115"/>
+
+                    <DataGridTextColumn Header="Υπόλοιπο"
+                                        Binding="{Binding Ypoloipo,
+                                                          StringFormat={}{0:N2} €}"
+                                        Width="115"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Κάτω ενέργειες -->
+        <Grid Grid.Row="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="160"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{Binding ParaggeliesCount,
+                                      StringFormat={}{0} παραγγελίες}"
+                       VerticalAlignment="Center"
+                       Opacity="0.65"/>
+
+            <Button Grid.Column="1"
+                    Content="Νέα Παραλαβή Χαλιών"
+                    Height="42"
+                    FontWeight="Bold"
+                    Command="{Binding NewReceiptCommand}"/>
+
+            <Button Grid.Column="3"
+                    Content="Προβολή Παραγγελίας"
+                    Height="42"
+                    Command="{Binding OrderDetailsCommand}"/>
+
+            <Button Grid.Column="5"
+                    Content="Καταχώρηση Πληρωμής"
+                    Height="42"
+                    Command="{Binding PaymentCommand}"/>
+
+            <Button Grid.Column="7"
+                    Content="Ιστορικό Πελάτη"
+                    Height="42"
+                    Command="{Binding CustomerHistoryCommand}"/>
+        </Grid>
+    </Grid>
+</Window>
